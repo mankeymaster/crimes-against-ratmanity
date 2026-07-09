@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ct3kdhfvyk7eo"]
+
+[node name="Shop" type="Node2D" unique_id=609386965]
+
+[node name="moreRats" type="Button" parent="." unique_id=1207196244]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="tearSteroid" type="Button" parent="." unique_id=1812270604]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="biggerFlask" type="Button" parent="." unique_id=496023481]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="onion" type="Button" parent="." unique_id=854011498]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="shopBackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1253089929]
+
+[node name="shopBackground" type="ParallaxBackground" parent="." unique_id=574127457]

@@ -1,0 +1,39 @@
+Start screen -> game -> end phase
+
+Tears are dropped from the top of the screen by the entity which 
+There will be a collection flask, you must move the beaker under the tears 
+to collect them.
+
+End the first minigame with a clanking bar sound and clanking bars over your 
+vision. You have been arrested for crimes against ratmanity and it is a rat in 
+a police outfit.
+
+Loss:
+	Not enough tears collected.
+	Caught by guard.
+
+
+MOVEMENT:
+
+TODO: Learn how to imbue the rotation affect of the flask using this.
+
+The flask will accelerate towards the mouse using a second order system in order
+to achieve a bouncy affect that overshoots then corrects to the cursor. 
+
+TODO: Learn how to make a pretty destruct animation of the tear.
+Learn to make randomized trajectory arcs from the origination point.
+Learn how to make prettier droplets. Maybe learning to do some liquid animation.
+
+The tear will follow parabolic motion from the origin point.
+
+SOUND:
+
+Fast paced music throughout the minigames for urgency. Increase speed if first
+minigame completed.
+Droplet hits the ground soft splatting noise, random pitch.
+Droplet hits the flask when empty, hard plinking sound against glass.
+Droplet hits the flask when at least one tear has been collected, water into water
+sound, random pitch.
+When a droplet is produced by the rat squeaking sound plus modulate pitch randomly
+to remove repetitveness.
+Clanking bar sounds.

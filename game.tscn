@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://22jf4k28fetx"]
+
+[ext_resource type="Script" uid="uid://bdklkxoou5vxq" path="res://game.gd" id="1_j5wjh"]
+[ext_resource type="Script" uid="uid://2421pord52xs" path="res://hand.gd" id="1_ryrav"]
+[ext_resource type="Texture2D" uid="uid://ccpx1mwqa427v" path="res://res/beaker.png" id="2_eow3j"]
+[ext_resource type="Texture2D" uid="uid://c1ixgujbgyy38" path="res://res/cryingrat_transparent_small.png" id="5_hve3p"]
+[ext_resource type="Script" uid="uid://do0u2od3j1yfk" path="res://crying_rat.gd" id="6_mfdv2"]
+[ext_resource type="Script" uid="uid://bpfq8w24o3yfn" path="res://bottom_of_screen.gd" id="7_eow3j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_klqs6"]
+size = Vector2(32, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2h1to"]
+size = Vector2(641, 25)
+
+[node name="Game" type="Node2D" unique_id=967251629]
+script = ExtResource("1_j5wjh")
+
+[node name="handBox" type="Area2D" parent="." unique_id=1750923580]
+position = Vector2(272, 248)
+script = ExtResource("1_ryrav")
+
+[node name="hand" type="Sprite2D" parent="handBox" unique_id=531252162]
+position = Vector2(-9.094947e-13, 9.094947e-13)
+scale = Vector2(0.5071428, 0.5071427)
+texture = ExtResource("2_eow3j")
+
+[node name="handCollision" type="CollisionShape2D" parent="handBox" unique_id=186826703]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_klqs6")
+
+[node name="cryingRat" type="Sprite2D" parent="." unique_id=2093706932]
+position = Vector2(304, 49)
+scale = Vector2(1.0031446, 0.98)
+texture = ExtResource("5_hve3p")
+script = ExtResource("6_mfdv2")
+
+[node name="bottomOfScreen" type="Area2D" parent="." unique_id=440240975]
+position = Vector2(320, 460)
+script = ExtResource("7_eow3j")
+
+[node name="bottomOfScreenCollision" type="CollisionShape2D" parent="bottomOfScreen" unique_id=1675308561]
+shape = SubResource("RectangleShape2D_2h1to")
+
+[node name="collectedTears" type="TextureProgressBar" parent="." unique_id=422950856]
+offset_top = 432.0
+offset_right = 192.0
+offset_bottom = 448.0
+
+[node name="timeLeft" type="TextureProgressBar" parent="." unique_id=1766578836]
+offset_top = 408.0
+offset_right = 192.0
+offset_bottom = 424.0
+
+[node name="gameBackground" type="ParallaxBackground" parent="." unique_id=1479991246]
+
+[node name="gameBackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=220251644]
+
+[node name="instructions" type="Label" parent="." unique_id=1158500576]
+offset_left = 256.0
+offset_top = 152.0
+offset_right = 392.0
+offset_bottom = 175.0
+text = "Collect the tears!"
