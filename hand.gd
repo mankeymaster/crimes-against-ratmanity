@@ -1,31 +1,51 @@
 extends Area2D
 
 var collected = 0;
-var size = 5;
 var speed = 2000;
-var y = 0;
-var yd = 0;
-var k1=1;
-var k2=0.6;
-var k3=2;
+var yd = Vector2(0.0,0.0);
+var xp = Vector2(0.0,0.0);
+var xd = Vector2(0.0,0.0);
+var k1= 0.0;
+var k2= 0.0;
+var k3= 0.0;
+var f = 8.0;
+var r = 0.5;
+var z = 1.0;
 var bounds = Rect2(Vector2(0,100), Vector2(640, 480))
+signal tear_collected
 
 func _collect_tear(body: Node2D) -> void:
 	if(collected < 5):
 		collected += 1
+	tear_collected.emit(1)
+	var pitch = randf_range(0.9,1.2)
+	if !$waterCollected.is_playing():
+		$waterCollected.pitch_scale = pitch
+		$waterCollected.play()
 	body.queue_free()
-	
-#Collect tear if coliding with a tear
-func _ready() -> void:
-	body_entered.connect(_collect_tear)
 
+#Collect tear if coliding with a tear
+func _ready() -> void:	
+	body_entered.connect(_collect_tear)
+	Input.warp_mouse(Vector2(640,480)/2)
+	k1 = z / (PI * f)
+	k2 = 1/ ((2 * PI * f) * (2 * PI * f))
+	k3 = r * z / (2 * PI * f)
+	
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	var mouse_position = get_global_mouse_position()
-	var direction = Vector2(0.0,0.0)
-	var distance = Vector2(0.0,0.0)
+	var x = get_global_mouse_position()
+	if(x != xp):
+		xd = (x - xp)/delta
+		if(xd.x == 19199.998046875 && xd.y == 14399.9990234375):
+			xd = Vector2(0.0,0.0)
 	
-	if(mouse_position != position && bounds.has_point(mouse_position)):
-		direction = position.direction_to(mouse_position)
-		distance =  abs(mouse_position - position)
-		position += direction*(Vector2(clamp(1000,speed,distance.x),clamp(1000,speed,distance.y))*delta)
+	if(x != position && bounds.has_point(x)):
+		var k2_stable = max(k2, 1.1*f * (delta * delta/4 + delta*k1/2))
+		position += (delta * yd)
+		rotation = clamp(-0.001*yd.x,-0.5,0.5)
+		yd = yd + delta * (x + (k3*xd) - position - k1*yd) / k2_stable
+		
+	xp = x
+ 

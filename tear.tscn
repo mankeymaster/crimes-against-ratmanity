@@ -1,17 +1,21 @@
 [gd_scene format=3 uid="uid://d1l31mv13usqa"]
 
+[ext_resource type="Script" uid="uid://db4n2f37x5xmx" path="res://tear.gd" id="1_3qfkg"]
 [ext_resource type="Texture2D" uid="uid://bpkyu06ru60i4" path="res://res/tear.png" id="2_y5lop"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_raki8"]
-size = Vector2(32, 48)
+size = Vector2(20, 32)
 
 [node name="RigidBody2D" type="RigidBody2D" unique_id=1559315557]
 lock_rotation = true
+script = ExtResource("1_3qfkg")
 
 [node name="tear" type="Sprite2D" parent="." unique_id=1928062011]
-position = Vector2(1.66893e-06, 6.556511e-07)
-scale = Vector2(0.96000004, 0.9411764)
+position = Vector2(4.5474735e-13, 0)
+rotation = -1.5707964
+scale = Vector2(0.5840953, 0.63859075)
 texture = ExtResource("2_y5lop")
 
 [node name="tearCollision" type="CollisionShape2D" parent="." unique_id=1504190092]
+rotation = -1.5707964
 shape = SubResource("RectangleShape2D_raki8")

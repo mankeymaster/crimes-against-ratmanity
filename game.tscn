@@ -3,25 +3,29 @@
 [ext_resource type="Script" uid="uid://bdklkxoou5vxq" path="res://game.gd" id="1_j5wjh"]
 [ext_resource type="Script" uid="uid://2421pord52xs" path="res://hand.gd" id="1_ryrav"]
 [ext_resource type="Texture2D" uid="uid://ccpx1mwqa427v" path="res://res/beaker.png" id="2_eow3j"]
+[ext_resource type="AudioStream" uid="uid://ckvk3typh4o4s" path="res://res/waterDrip.wav" id="4_hve3p"]
+[ext_resource type="AudioStream" uid="uid://cbe7si2gl2udy" path="res://res/mouseSqueak.wav" id="4_vef74"]
 [ext_resource type="Texture2D" uid="uid://c1ixgujbgyy38" path="res://res/cryingrat_transparent_small.png" id="5_hve3p"]
 [ext_resource type="Script" uid="uid://do0u2od3j1yfk" path="res://crying_rat.gd" id="6_mfdv2"]
 [ext_resource type="Script" uid="uid://bpfq8w24o3yfn" path="res://bottom_of_screen.gd" id="7_eow3j"]
+[ext_resource type="VideoStream" uid="uid://wt3cwwjlcl5j" path="res://res/flask.ogv" id="7_j5wjh"]
+[ext_resource type="FontFile" uid="uid://c3joik5h7n0uj" path="res://res/KiwiSoda.ttf" id="8_j5wjh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_klqs6"]
 size = Vector2(32, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2h1to"]
-size = Vector2(641, 25)
+size = Vector2(1108, 25)
 
 [node name="Game" type="Node2D" unique_id=967251629]
 script = ExtResource("1_j5wjh")
 
 [node name="handBox" type="Area2D" parent="." unique_id=1750923580]
-position = Vector2(272, 248)
+position = Vector2(320, 224)
 script = ExtResource("1_ryrav")
 
 [node name="hand" type="Sprite2D" parent="handBox" unique_id=531252162]
-position = Vector2(-9.094947e-13, 9.094947e-13)
+position = Vector2(0, 4.7683716e-07)
 scale = Vector2(0.5071428, 0.5071427)
 texture = ExtResource("2_eow3j")
 
@@ -29,36 +33,53 @@ texture = ExtResource("2_eow3j")
 position = Vector2(0, -20)
 shape = SubResource("RectangleShape2D_klqs6")
 
+[node name="waterCollected" type="AudioStreamPlayer" parent="handBox" unique_id=1593609006]
+stream = ExtResource("4_hve3p")
+volume_db = -13.684
+
 [node name="cryingRat" type="Sprite2D" parent="." unique_id=2093706932]
 position = Vector2(304, 49)
 scale = Vector2(1.0031446, 0.98)
 texture = ExtResource("5_hve3p")
 script = ExtResource("6_mfdv2")
 
+[node name="mouseSqueak" type="AudioStreamPlayer" parent="cryingRat" unique_id=1053389308]
+stream = ExtResource("4_vef74")
+
 [node name="bottomOfScreen" type="Area2D" parent="." unique_id=440240975]
 position = Vector2(320, 460)
 script = ExtResource("7_eow3j")
 
 [node name="bottomOfScreenCollision" type="CollisionShape2D" parent="bottomOfScreen" unique_id=1675308561]
+position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_2h1to")
 
-[node name="collectedTears" type="TextureProgressBar" parent="." unique_id=422950856]
-offset_top = 432.0
-offset_right = 192.0
+[node name="collectedTears" type="ProgressBar" parent="." unique_id=353656186]
+offset_top = 416.0
+offset_right = 640.0
+offset_bottom = 443.0
+max_value = 6.0
+step = 0.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=166141248]
+layer = -1
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="CanvasLayer" unique_id=1893875164]
+offset_right = 640.0
 offset_bottom = 448.0
-
-[node name="timeLeft" type="TextureProgressBar" parent="." unique_id=1766578836]
-offset_top = 408.0
-offset_right = 192.0
-offset_bottom = 424.0
-
-[node name="gameBackground" type="ParallaxBackground" parent="." unique_id=1479991246]
+stream = ExtResource("7_j5wjh")
+autoplay = true
+loop = true
 
 [node name="gameBackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=220251644]
 
-[node name="instructions" type="Label" parent="." unique_id=1158500576]
-offset_left = 256.0
-offset_top = 152.0
-offset_right = 392.0
-offset_bottom = 175.0
-text = "Collect the tears!"
+[node name="timer" type="Label" parent="." unique_id=1915961593]
+offset_left = 271.0
+offset_top = 103.0
+offset_right = 364.0
+offset_bottom = 143.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_j5wjh")
+theme_override_font_sizes/font_size = 39
+text = "Timer"
