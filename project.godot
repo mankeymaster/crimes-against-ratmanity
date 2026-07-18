@@ -15,12 +15,15 @@ run/main_scene="uid://22jf4k28fetx"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+general/default_playback_type.web=0
+
 [display]
 
 window/size/viewport_width=640
 window/size/viewport_height=480
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [physics]
 
