@@ -31,6 +31,6 @@ func spawn_tear():
 
 func _process(delta: float) -> void:
 	if(int(get_parent().timeElapsed)%2 == 0):
-		if(tear_count < max_tears && !get_parent().ended):
+		if(tear_count < max_tears && !get_parent().ended && get_parent().started):
 			spawn_tear()
 			
