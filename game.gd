@@ -37,7 +37,7 @@ func start_game(difficulty) -> void:
 	started = true
 	timeElapsed = 0.0
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-	goal = int(clamp(0.2 * difficulty, 8, 15))
+	goal = int(clamp(0.2 * difficulty, 10, 15))
 	var bar = get_node("collectedTears")
 	bar.max_value = goal
 	JavaScriptBridge.eval("window.parent.postMessage({op: \"started\"});")
