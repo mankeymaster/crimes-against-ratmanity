@@ -1,14 +1,9 @@
 extends Sprite2D
 
-var move_direction = true
-var left_bound = 0
-var right_bound = 640
-var texture_size: Vector2 = texture.get_size()*scale
-var gameStarted = false
-
+var tear_count = 0
 var max_tears = 2
 const tear_scene = preload("res://tear.tscn")
-var tear_count = 0
+
 
 func _on_projectile_exited():
 	tear_count-=1
@@ -30,7 +25,9 @@ func spawn_tear():
 	tear.tree_exited.connect(_on_projectile_exited)
 
 func _process(delta: float) -> void:
+	#Limit spawn rate (very badly) I am not very sharp...
 	if(int(get_parent().timeElapsed)%2 == 0):
+		#If game has started and game has not ended keep spawning.
 		if(tear_count < max_tears && !get_parent().ended && get_parent().started):
 			spawn_tear()
 			

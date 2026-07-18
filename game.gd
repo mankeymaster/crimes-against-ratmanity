@@ -1,11 +1,15 @@
 extends Node2D
 
+#Started and ended values for controling game flow
 var started = false
 var ended = false
 var time: float = 10.0
 var timeElapsed: float = 0.0
 var goal = 0
 var difficulty = 0
+
+static func is_colonq_build():
+	return OS.has_feature("colonq")
 
 func _update_tear_value(collected: int) -> void:
 	var bar = get_node("collectedTears")
@@ -32,7 +36,6 @@ func update_timer(timeElapsed: float) -> void:
 		timer.text = "LOSS"
 		
 
-
 func start_game(difficulty) -> void:
 	started = true
 	timeElapsed = 0.0
@@ -57,7 +60,7 @@ func _ready() -> void:
 	JavaScriptBridge.eval("window.parent.postMessage({op: \"ready\"});")
 
 func _process(delta: float) -> void:
-	if (OS.has_feature("standalone")):
+	if (is_colonq_build()):
 		difficulty = JavaScriptBridge.eval("window.lcolonqJamStart || -1.0")
 	else:
 		difficulty = randi_range(0, 100)
