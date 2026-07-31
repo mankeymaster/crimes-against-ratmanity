@@ -11,7 +11,7 @@ var f = 8.0;
 var r = 0.5;
 var z = 1.0;
 # bounds of the window.
-var bounds = Rect2(Vector2(0,100), Vector2(640, 480))
+var bounds = Rect2(Vector2(0,125), Vector2(640, 480))
 signal tear_collected
 
 func _collect_tear(body: Node2D) -> void:

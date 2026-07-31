@@ -1,4 +1,4 @@
-extends Sprite2D
+extends AnimatedSprite2D
 
 var tear_count = 0
 var max_tears = 2
@@ -9,13 +9,14 @@ func _on_projectile_exited():
 	tear_count-=1
 	
 func _ready() -> void:
+	play()
 	pass 
 
 func spawn_tear():
 	var tear = tear_scene.instantiate()
 	var x = randf_range(-1.0, 1.0)
 	tear.initial_velocity = Vector2(x, -1.0)*300
-	tear.global_position = global_position
+	tear.global_position = global_position + Vector2(50,35)
 	get_parent().add_child(tear)	
 	tear_count += 1
 	var pitch = randf_range(0.9,1.2)
